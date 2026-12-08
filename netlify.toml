@@ -1,0 +1,21 @@
+# このサイト (site.aahub.org) は役目を終えました (2026-12-08)。
+# 置いてあったのは AAHub のプライバシーポリシーだけで、いまは https://aahub.org/privacy にあります。
+# 古い URL に来た人を AAHub 本体へ送るだけにして、元の Nuxt のビルドは行いません
+# (2019 年の Nuxt 1 は、いまのビルド環境では通らない可能性が高いため)。
+
+[build]
+  command = "mkdir -p redirect-only && echo 'Moved to https://aahub.org/privacy' > redirect-only/index.html"
+  publish = "redirect-only"
+
+# 先に書いたものが優先される
+[[redirects]]
+  from = "/docs/privacy-policy/*"
+  to = "https://aahub.org/privacy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "https://aahub.org/"
+  status = 301
+  force = true
